@@ -45,7 +45,7 @@ public class OrderItem {
 	private Integer quantity;
 
 	@NotNull(message = "Price at purchase is required")
-	@DecimalMin(value = "0.01", message = "Price at purchase must be greater than 0")
+	@DecimalMin(value = "1", message = "Price at purchase must be greater than 0")
 	@Column(nullable = false, precision = 10, scale = 2)
 	private BigDecimal priceAtPurchase;
 }

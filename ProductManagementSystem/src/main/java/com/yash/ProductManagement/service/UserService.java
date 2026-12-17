@@ -1,5 +1,7 @@
 package com.yash.ProductManagement.service;
 
+import java.util.List;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -52,5 +54,28 @@ public class UserService {
 	public User findByEmail(String email) {
 		return userRepository.findByEmail(email.trim().toLowerCase())
 				.orElseThrow(() -> new ResourceNotFoundException("User not found with email: " + email));
+	}
+
+	public List<User> getAllUsers() {
+		return userRepository.findAll();
+	}
+
+	public User getUserById(Long id) {
+		return userRepository.findById(id)
+				.orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
+	}
+
+	@Transactional
+	public User updateUserRole(Long userId, Role newRole) {
+		User user = getUserById(userId);
+		user.setRole(newRole);
+		return userRepository.save(user);
+	}
+
+	@Transactional
+	public User toggleUserStatus(Long userId) {
+		User user = getUserById(userId);
+		user.setEnabled(!user.isEnabled());
+		return userRepository.save(user);
 	}
 }

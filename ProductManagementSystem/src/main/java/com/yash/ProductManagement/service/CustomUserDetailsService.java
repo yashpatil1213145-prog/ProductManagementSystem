@@ -17,11 +17,11 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class CustomUserDetailsService implements UserDetailsService {
 
-	private UserRepository userRepository;
+	private final UserRepository userRepository;
 
 	@Override
 	public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-		User user = userRepository.findByEmail(email)
+		User user = userRepository.findByEmail(email.trim().toLowerCase())
 				.orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + email));
 
 		return new org.springframework.security.core.userdetails.User(user.getEmail(), user.getPassword(),
